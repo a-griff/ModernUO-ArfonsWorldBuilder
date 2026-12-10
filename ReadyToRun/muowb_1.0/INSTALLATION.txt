@@ -1,0 +1,23 @@
+Arfon's World Builder 1.0 - Installation
+
+These instructions assume a standard ModernUO server with a Distribution directory.
+
+1. Stop the ModernUO server and make a backup of its Distribution directory.
+2. Copy WorldBuilder.dll from this folder to:
+   <ModernUO>/Distribution/Assemblies/WorldBuilder.dll
+3. Copy WorldBuilder.txt from this folder to:
+   <ModernUO>/Distribution/Data/WorldBuilder.txt
+   If a WorldBuilder.txt already exists, back it up before replacing it. This file
+   is the editable item catalog. The plugin also contains a built-in default catalog.
+4. Open <ModernUO>/Distribution/Data/assemblies.json. Add "WorldBuilder.dll"
+   after "UOContent.dll", preserving the existing entries and valid JSON syntax.
+   If WorldBuilder.dll is already listed, do not add a duplicate.
+5. Start ModernUO. Sign in with an Administrator account and enter [WorldBuilder.
+
+To undo your last placement, use [WorldBuilderUndo. To uninstall, stop ModernUO,
+remove WorldBuilder.dll from assemblies.json, and remove the DLL and catalog file
+from their server directories if you no longer need them.
+
+The supplied DLL targets the ModernUO/.NET 11 build used for this release. If it
+does not load with another server build, rebuild the source against that server's
+assemblies. See Source/muowb_1.0/README.md in the repository.

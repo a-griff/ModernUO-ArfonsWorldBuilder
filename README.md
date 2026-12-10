@@ -1,8 +1,3 @@
-<p align="center">
-  <img src="AWB_logo.png" alt="Arfons World Builder logo" width="600">
-</p>
-
-
 # Arfon's World Builder 1.0
 
 An administrator-only world-building add-on for ModernUO. Browse item art, place individual items or fill an area, and place classic buildings, working fixtures, currency, creatures, and magic items in-game.
@@ -17,8 +12,8 @@ An administrator-only world-building add-on for ModernUO. Browse item art, place
 The release DLL targets the .NET 11 ModernUO build used to develop the add-on. For a different ModernUO build, compile the source against that server's assemblies.
 
 1. Open `ReadyToRun/muowb_1.0` in this repository or extract the install ZIP to a staging folder.
-2. Save the world and stop ModernUO. Copy `Distribution/Assemblies/WorldBuilder.dll` from ReadyToRun or the install ZIP to the server's `Distribution/Assemblies/` directory.
-3. Copy `Distribution/Data/WorldBuilder.txt` to the server's `Distribution/Data/` directory if you want an editable catalog. Keep an existing customized file and merge any new categories you want. Without that file, the DLL supplies the default catalog.
+2. Save the world and stop ModernUO. Copy `WorldBuilder.dll` from `ReadyToRun/muowb_1.0` to the server's `Distribution/Assemblies/` directory.
+3. Copy `WorldBuilder.txt` from `ReadyToRun/muowb_1.0` to the server's `Distribution/Data/` directory if you want an editable catalog. Keep an existing customized file and merge any new categories you want. Without that file, the DLL supplies the default catalog.
 4. Add `"WorldBuilder.dll"` after `"UOContent.dll"` in the server's `Distribution/Data/assemblies.json`, keeping all other entries. If it is already listed, leave the manifest as it is.
 5. Start ModernUO, sign in as an Administrator, and enter `[WorldBuilder`. Use `[WorldBuilderUndo` to remove your last placement.
 
