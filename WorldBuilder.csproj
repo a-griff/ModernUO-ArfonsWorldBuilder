@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15</LangVersion>
+    <AssemblyName>WorldBuilder</AssemblyName>
+    <AssemblyTitle>Arfon's World Builder</AssemblyTitle>
+    <Product>Arfon's World Builder</Product>
+    <!-- Arfon controls release version changes. -->
+    <Version>1.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <RuntimeIdentifier></RuntimeIdentifier>
+    <RuntimeIdentifiers></RuntimeIdentifiers>
+    <ServerDistribution Condition="'$(ServerDistribution)' == ''">$(MSBuildThisFileDirectory)../../MUO_Server/Distribution</ServerDistribution>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="WorldBuilder.txt" LogicalName="ModernUO.WorldBuilding.WorldBuilder.txt" />
+    <PackageReference Remove="Serilog;Serilog.Sinks.Async;Serilog.Sinks.Console;Nerdbank.GitVersioning" />
+    <Reference Include="Server" HintPath="$(ServerDistribution)/Server.dll" Private="false" />
+    <Reference Include="Logger" HintPath="$(ServerDistribution)/Logger.dll" Private="false" />
+    <Reference Include="UOContent" HintPath="$(ServerDistribution)/Assemblies/UOContent.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckModernUOAssemblies" BeforeTargets="ResolveAssemblyReferences">
+    <Error
+      Condition="!Exists('$(ServerDistribution)/Server.dll') Or !Exists('$(ServerDistribution)/Logger.dll') Or !Exists('$(ServerDistribution)/Assemblies/UOContent.dll')"
+      Text="Set ServerDistribution to the target ModernUO Distribution directory containing Server.dll, Logger.dll, and Assemblies/UOContent.dll." />
+  </Target>
+</Project>
