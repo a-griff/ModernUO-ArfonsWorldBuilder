@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="AWB_logo.png" alt="Arfon's World Builder logo" width="700">
+</p>
+
 # Arfon's World Builder 1.0
 
 An administrator-only world-building add-on for ModernUO. Browse item art, place individual items or fill an area, and place classic buildings, working fixtures, currency, creatures, and magic items in-game.
